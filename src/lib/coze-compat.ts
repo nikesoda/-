@@ -137,6 +137,16 @@ export class LLMClient {
     }
   }
 
+  /**
+   * 流式调用 LLM（模拟流式，实际为一次性返回）
+   */
+  async *stream(messages: ChatMessage[], options: LLMOptions = {}): AsyncGenerator<{ content: string }> {
+    const response = await this.invoke(messages, options);
+    if (response.content) {
+      yield { content: response.content };
+    }
+  }
+
   private mockResponse(messages: ChatMessage[]): LLMResponse {
     const lastUser = [...messages].reverse().find((m) => m.role === 'user');
     const systemMsg = messages.find((m) => m.role === 'system')?.content || '';

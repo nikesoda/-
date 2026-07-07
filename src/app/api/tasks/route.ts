@@ -69,7 +69,7 @@ export async function GET(req: NextRequest) {
       recent: all.slice(0, 12).map((t) => {
         const picked: Record<string, unknown> = {};
         for (const f of LIST_FIELDS) {
-          if (f in t) picked[f] = (t as Record<string, unknown>)[f];
+          if (f in t) picked[f] = (t as unknown as Record<string, unknown>)[f];
         }
         return picked;
       }),
